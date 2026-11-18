@@ -24,6 +24,7 @@ Den Rahmen bilden die drei Prüfungen aus SKILL.md: Notwendigkeit, Eine Regel ei
 - Postcondition, die bestätigt, was ein AK, das Glossar oder die einführende Nachbar-Story schon regelt
 - Selbstverständlichkeit oder universeller Qualitätsstandard als AK
 - Explizit aufgezähltes Komplement nach «nur» oder «ausschliesslich»
+- Satz ohne Bezug zum Ziel der Story: Er wiederholt nichts, dient aber weder einer Fähigkeit aus dem «möchte ich» noch dem «damit» noch einem Satz, der es tut. Was der Story-Satz selbst nennt, ist kein Treffer. Hier keine Streichung vorschlagen, sondern alle Treffer in einem Finding sammeln und fragen, ob das Ziel zu eng ist oder der Satz in eine eigene Story gehört
 
 **Eine Regel, ein Satz**
 - Dieselbe Regel einmal positiv und einmal verneint

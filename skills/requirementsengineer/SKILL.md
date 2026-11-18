@@ -342,6 +342,11 @@ Vergleiche mit allem, was schon gilt: Preconditions, die übrigen AKs, Postcondi
 
 Trägt der Satz einen eigenen Anteil (etwa «samt Typ»), verlagere diesen in einen bestehenden Satz, bevor du streichst. Der Vergleich läuft über alle Sektionen, nicht nur AK gegen AK. Der zweistufige Duplikat-Litmus im Katalog ist der Spezialfall innerhalb der AKs.
 
+**Bezug zum Ziel:** Ein Satz kann neu sein und trotzdem nicht in diese Story gehören. Was der Story-Satz im «möchte ich» nennt, gilt als gewollt und löst keine Frage aus. Für alle anderen Sätze gilt die Prüffrage: «Trägt dieser Satz zu einer Fähigkeit aus dem "möchte ich" oder zum Ziel im "damit" bei, oder ist er Voraussetzung für einen Satz, der es tut?» Bei Nein streichst du ihn nicht still, denn jemand hat ihn gewollt. Sammle alle betroffenen Sätze der Story und frag den User in einem einzigen AskUserQuestion-Modal, welcher Fall jeweils vorliegt:
+- Der Story-Satz ist zu eng: Das Ziel wird ergänzt, der Satz bleibt.
+- Der Satz deckt einen eigenen Bedarf: Er gehört in eine eigene Story.
+- Der Satz ist überflüssig: Er wird gestrichen.
+
 **Grenze bei Preconditions:** Eine Precondition ist erst dann überflüssig, wenn jede Aktion in den AKs ohne sie ausführbar bleibt, einschliesslich des Auffindens des Objekts, auf das die Aktion wirkt. Ein Recht auf eine Aktion an einem Objekt (herunterladen, ändern, exportieren, löschen) setzt voraus, dass der Akteur das Objekt sehen oder abfragen kann. Das gilt auf jedem Zugriffsweg, auch für einen technischen User: Ohne Anzeigerecht weiss er nicht, welche Objekte es gibt, und handelt blind. Steht diese Voraussetzung nirgends sonst, bleibt die Precondition, auch wenn sie selbstverständlich klingt. Das gilt ebenso, wenn der User selbst vorschlägt, sie zu streichen: Sein Vorschlag ist eine Prüffrage. Prüfe erst die Ausführbarkeit, dann stimme zu oder widersprich mit Begründung.
 
 **2. Eine Regel, ein Satz**
