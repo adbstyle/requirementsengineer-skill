@@ -2,7 +2,7 @@
 
 Gilt für Preconditions, Acceptance Criteria, Postconditions, Out of Scope und Erfolgskriterien. Zwei Leser:
 - Der Requirements Engineer liest den Katalog in Phase 3, bevor er AKs und Postconditions schreibt.
-- Der Regel-Prüfer (Phase 4, Agent 7) arbeitet die Checkliste Satz für Satz ab.
+- Der Regel-Prüfer (Phase 4, Agent 6) arbeitet die Checkliste Satz für Satz ab.
 
 Den Rahmen bilden die drei Prüfungen aus SKILL.md: Notwendigkeit, Eine Regel ein Satz, Austauschbarkeit. Die einzelnen Anti-Patterns sind bekannte Formen, in denen eine dieser Prüfungen scheitert, dazu kommen einige Formregeln.
 
@@ -99,7 +99,7 @@ Statt (Zeitpunkt und Einstieg): ADMINs und USER gelangen nach dem Login auf eine
 Richtig: ADMINs und USER können ein Dashboard mit den Inhalten ihrer Rolle anzeigen
 
 Statt (erlaubter Lösungsweg als Anforderung): Die angezeigte Ansicht lässt sich über den Druckdialog des Browsers drucken und als PDF speichern
-Richtig: Die angezeigte Ansicht kann gedruckt oder als PDF gespeichert werden
+Richtig: Der USER kann die angezeigte Ansicht drucken oder als PDF speichern
 Die Abgrenzung «keine Druckoptimierung über den Browser-Standard hinaus» gehört in Out of Scope.
 
 ## Weitere Regeln, Litmus-Tests und Beispiele
@@ -108,7 +108,7 @@ Die Abgrenzung «keine Druckoptimierung über den Browser-Standard hinaus» geh�
 ❌ KEINE Zwischenüberschriften oder Kategorie-Titel innerhalb der Acceptance Criteria — die AKs sind eine flache, durchnummerierte Liste ohne Gruppierung. Subtitels wie "Erstellen", "Anzeigen", "Bearbeiten", "Löschen" etc. zwischen den AKs sind unnötig und stören den Lesefluss. Die Nummerierung allein gibt Struktur genug.
 ❌ KEINE Titel-Präfixe vor AKs wie "**Create:** Das SYSTEM..." oder "**Delete:** Das SYSTEM..." — jedes AK beginnt direkt mit dem Akteur
 ❌ KEINE fremden Fähigkeiten in AKs oder Postconditions — AKs und Postconditions beschreiben ausschliesslich, was DIESE Story einführt. Setzt ein AK eine Fähigkeit voraus, die eine andere Story einführt, gehört das AK in jene Story (Einführungsprinzip). Abhängigkeiten selbst sind legitim — ihr Platz sind die Preconditions, als Zustand formuliert. Litmus: "Kann diese Story umgesetzt und abgenommen werden, sobald ihre Preconditions erfüllt sind — ohne dass eine andere Story gleichzeitig fertig werden muss?" → Nein = ein AK oder eine Postcondition trägt fremden Scope (siehe SKILL.md, Abschnitt "Story-Unabhängigkeit: Vertikaler Schnitt und Einführungsprinzip")
-❌ KEINE Referenzen in AKs — weder auf andere Stories/Tickets ("Story 11", "IES-12345"), noch auf offene Fragen ("gem. Q20", "gem. Q-NEU-1"), noch auf externe Dokumente. Der Leser muss jedes AK verstehen, ohne etwas nachzuschlagen. Information inline wiederholen. Wenn ein Detail noch ungeklärt ist: AK so weit formulieren wie möglich und das offene Detail als Frage in die Offene-Fragen-Tabelle verschieben — NICHT als "gem. Q-xyz"-Platzhalter im AK parken.
+❌ KEINE Referenzen in AKs — weder auf andere Stories/Tickets ("Story 11", "IES-12345"), noch auf offene Fragen ("gem. Q20", "gem. Q-NEU-1"), noch auf externe Dokumente. Der Leser muss jedes AK verstehen, ohne etwas nachzuschlagen. Information inline wiederholen. Wenn ein Detail noch ungeklärt ist: AK so weit formulieren wie möglich und das offene Detail als Offene Frage aufnehmen — NICHT als "gem. Q-xyz"-Platzhalter im AK parken.
 ❌ AVOID GIVEN-WHEN-THEN notation or Gherkin syntax
 ❌ KEINE Implementierungsdetails in AKs — AKs beschreiben WAS das System tut, nicht WIE es das intern löst. Typischer Fehler: Codebase-Analyse liefert technische Details, die ungefiltert in AKs landen.
 ❌ KEINE impliziten Duplikate — dasselbe Verhalten nicht einmal positiv und einmal negativ (oder aus System- und User-Perspektive) formulieren. Jedes AK muss einen eigenständigen, testbaren Wert liefern. Wenn ein AK logisch aus einem anderen folgt, ist es redundant.
@@ -225,18 +225,18 @@ Statt (Formatierung & Referenzen):
   4. **Create:** Das SYSTEM erstellt eine neue Einrichtung (Feld-Tabelle aus Story 11)
   7. **Delete:** Das SYSTEM ruft die bestehende Löschlogik auf
 Richtig:
-  4. Das SYSTEM erstellt eine neue Einrichtung unter der angegebenen parent_organisation_id mit den Feldern Name, GeoPosition, Spitalkategorie, Phonenumber, Versorgung
+  4. Das SYSTEM erstellt eine neue Einrichtung unter der angegebenen übergeordneten Organisation
   7. Das SYSTEM löscht eine Einrichtung NUR WENN keine Leistungen zugeordnet sind
 
 Statt (Q-Referenz als Platzhalter — Detail ungeklärt ins AK geschoben):
   2. Das SYSTEM erkennt die Aktion pro Zeile — ausser eine explizite Delete-Spalte ist gesetzt (Spaltenname/Format gem. Q-NEU-2)
   3. Das SYSTEM identifiziert Organisationen anhand des Lookup-Keys (Lookup-Key gem. Q20)
 Richtig (so weit formulieren wie bekannt, Unklares in Offene Fragen):
-  2. Das SYSTEM erkennt die gewünschte Aktion pro Zeile: leerer Lookup-Key bedeutet Create, vorhandener Lookup-Key bedeutet Update, gesetzte Delete-Spalte bedeutet Deaktivierung
-  3. Das SYSTEM identifiziert bestehende Organisationen anhand eines eindeutigen Schlüsselfelds im CSV
-  → Falls unklar welches Feld/welches Format: Offene Frage anlegen, NICHT "gem. Q-xyz" ins AK schreiben
+  2. Das SYSTEM unterscheidet pro Zeile, ob eine Organisation erstellt, aktualisiert oder deaktiviert werden soll
+  3. Das SYSTEM erkennt, welche Organisationen bereits bestehen
+  → Falls fachlich offen ist, woran eine bestehende Organisation erkannt wird: Offene Frage anlegen, NICHT "gem. Q-xyz" ins AK schreiben
 
 Statt (Ticket-Referenz in AK):
   7. Der Import-Vorgang ist in der Import-Übersicht nachvollziehbar (IES-17623)
 Richtig (Anforderung selbsterklärend formulieren):
-  7. Der Import-Vorgang ist in der Import-Übersicht nachvollziehbar
+  7. Der USER kann den Import-Vorgang nachvollziehen
