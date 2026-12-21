@@ -48,7 +48,6 @@ Out of Scope
 
 Offene Fragen
 1. @Fachexperte: Welche Platzhalter muss eine gültige Vorlage enthalten, damit das System sie beim Bescheid-Erstellen befüllen kann?
-2. @Product Owner: Soll die maximale Dateigrösse konfigurierbar sein oder reicht ein fester Wert?
 
 ---
 
