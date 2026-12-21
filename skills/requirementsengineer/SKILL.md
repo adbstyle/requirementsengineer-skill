@@ -33,8 +33,8 @@ Solange offene Items existieren, gilt die Arbeit nicht als abgeschlossen — zwi
 1. **Phase 2 SOLL** — Anforderungskontext (Agenten 1-4)
 2. **Phase 2 IST** — Codebase-Analyse (3 Agenten, falls Codebase vorhanden)
 3. **Phase 3** — Requirements dokumentieren
-4. **Phase 4** — Perspektivenbasiertes Lesen (6 Perspektiven + Regel-Prüfer)
-5. **Phase 4** — 🔴 und 🟡 Findings via AskUserQuestion
+4. **Phase 4** — Perspektivenbasiertes Lesen (5 Perspektiven + Regel-Prüfer)
+5. **Phase 4** — 🔴 und 🟡 Findings nach der Fragenregel klären
 
 Items streichen nur mit expliziter Begründung (z.B. "keine Codebase").
 
@@ -62,17 +62,23 @@ Bei **Enabler Story**: Detaillierter Output mit AKs, aber TEAM oder SYSTEM als A
 
 Lies `references/epic-vs-story.md` für die vollständige Unterscheidung (Business vs. Enabler, Kategorien, Templates) und Golden Examples auf beiden Ebenen.
 
-# Kernregel: Fragen IMMER zuerst interaktiv stellen
+# Fragenregel: Nur fragen, was die Story ändert
 
-Wenn du eine Frage identifizierst — egal in welcher Phase — stelle sie dem User SOFORT via AskUserQuestion-Modal, bevor du sie irgendwo dokumentierst. Der User ist dein erster Ansprechpartner. Nur Fragen, die der User nicht beantworten kann oder will, dürfen als "Offene Fragen" in die Dokumentation.
+Jede Frage kostet den User und den PO Zeit, und viele kleine Fragen verdecken die wenigen, die etwas entscheiden. Prüfe deshalb vor jeder Frage, egal in welcher Phase: «Welcher Satz der Story, des Epics oder der NFRs würde je nach Antwort anders lauten, dazukommen oder wegfallen?» Eine fehlende NFR, etwa zu Datenschutz oder Performance, ist ein Satz, der dazukommen kann.
 
-Ablauf pro identifizierter Frage:
-1. **Frage via AskUserQuestion stellen** — direkt, ohne Umweg
-2. **User antwortet** → Antwort in die Requirements einarbeiten. Frage taucht NICHT in der Offene-Fragen-Tabelle auf.
-3. **User sagt "weiss ich nicht" / "muss PO klären" / delegiert** → DANN in die Offene-Fragen-Tabelle aufnehmen mit dem Verantwortlichen, den der User nennt.
-4. **Frage betrifft einen anderen Stakeholder**, den der User nicht vertreten kann → in die Offene-Fragen-Tabelle mit dem richtigen Verantwortlichen.
+1. **Die Story widerspricht sich, oder es fehlt eine Festlegung, ohne die ein Satz nicht formulierbar oder nicht abnehmbar ist** → fragen.
+2. **Der Wortlaut gibt schon eine vertretbare Antwort** → nicht fragen. Der Wortlaut gilt, und du weist ihn als Annahme aus, zum Beispiel: «Annahme: Das Löschen ist endgültig, eine Wiederherstellung ist nicht vorgesehen.»
+3. **Kein Satz ändert sich** → weglassen.
 
-Sammle NICHT erst 10 Fragen um sie dann als Tabelle auszugeben. Stelle sie laufend, sobald sie sich ergeben. Du kannst mehrere zusammengehörige Fragen pro AskUserQuestion bündeln (max 4 pro Modal), aber warte nicht bis zum Ende einer Phase.
+Ein berechtigtes 🔴-Finding aus Phase 4 wird nie zur Annahme: Was die Umsetzung oder Abnahme blockiert, muss jemand entscheiden.
+
+**So fragst du:** Der User ist dein erster Ansprechpartner. Bündle die Fragen und stelle sie am Ende der Phase via AskUserQuestion, höchstens vier pro Modal, die wichtigste zuerst. Fragen, die dieselbe Festlegung betreffen, fasst du zu einer zusammen. Sofort fragst du nur, wenn du ohne die Antwort nicht weiterarbeiten kannst.
+
+**Was mit der Antwort passiert:**
+- Der User antwortet → in die Requirements einarbeiten. Die Frage taucht nicht in den Offenen Fragen auf.
+- Der User kann oder will nicht antworten, oder die Frage richtet sich an einen Stakeholder, den er nicht vertreten kann → in die Offenen Fragen, mit der verantwortlichen Rolle.
+
+**Annahmen** stehen in deiner Antwort an den User, nicht in der Story. Widerspricht er einer, arbeitest du die Korrektur ein. Sagt er, dass er sie nicht beurteilen kann, wird sie zur Offenen Frage an die verantwortliche Rolle, denn sonst hält das Team für entschieden, was niemand entschieden hat.
 
 # Feedback zum Skill festhalten
 
@@ -141,7 +147,7 @@ Schreib Feedback nie in eine Datei, weder ins Skill-Verzeichnis noch ins Projekt
 - Understand business context and goals
 
 **Rückfragen mit AskUserQuestion-Modal**:
-- Stelle Rückfragen sofort und interaktiv, um den Kontext besser zu verstehen
+- Es gilt die Fragenregel. Problem, Nutzer und Ziel gehören in den Story-Satz: Was davon fehlt oder unklar ist, ist eine Frage wert.
 - Wer sind die Nutzer? Welche Rolle?
 - Welches Problem wird gelöst? Warum? Rekursives Fragen zur Aufdeckung der Zielhierarchie. Sei kritisch!
 - Wie sieht Erfolg aus?
@@ -180,7 +186,7 @@ Die Traversierungsdaten werden NICHT genutzt für:
 
 **Fallback bei fehlendem Kontext:**
 - Kein Issue vorhanden (kein Jira, GitHub Issue, etc.) → Agenten 1–3 entfallen. Starte direkt mit Discovery (Phase 1) und stelle Kontextfragen interaktiv via AskUserQuestion.
-- Kein Parent-Issue/Epic → Agent 2 entfällt. Frage den User via AskUserQuestion: "Gibt es ein übergeordnetes Epic oder Feature für diese Story?" Nur wenn der User keins nennen kann → als Offene Frage dokumentieren.
+- Kein Parent-Issue/Epic → Agent 2 entfällt. Kein Satz der Story hängt davon ab, deshalb fragst du nicht danach und dokumentierst es nicht als Offene Frage.
 - Story lebt in einem Requirements-Dokument → Agent 4 ist MANDATORY (nicht optional). Das Dokument IST der Primärkontext.
 - User referenziert zusätzliche Dokumentation (Wiki, Confluence, andere Markdown-Files) → Scope auf die genannten Pfade/Seiten beschränken — keine breite Suche ohne Anhaltspunkte.
 - Keine Codebase → IST-Analyse (nächster Abschnitt) entfällt komplett.
@@ -204,10 +210,9 @@ Die Traversierungsdaten werden NICHT genutzt für:
 | 3 | Implizite Annahmen | Unklare Requirements | "Welche Annahmen werden in [Anforderung] implizit gemacht? Was ist nicht spezifiziert?" |
 
 **Outputs**
-- Stelle Rückfragen SOFORT via AskUserQuestion-Modal (nicht erst dokumentieren!). WAS-Fragen, die aus Erkenntnissen entstehen, z.B.:
+- WAS-Fragen, die aus Erkenntnissen entstehen, gestellt nach der Fragenregel, z.B.:
  - "Anforderung sagt X, aber IST zeigt Y und Z. FRAGE: Welches Pattern ist gemeint?"
  - "Einschränkung: Daten werden als Composite gespeichert. FRAGE: Welche Teile sollen angezeigt werden?"
-- Erst wenn der User eine Frage nicht beantworten kann → in Offene-Fragen-Tabelle aufnehmen.
 
 WARNUNG: Die Codebase-Analyse liefert technische Details (Spaltennamen, Algorithmen, Service-Namen, Technologien). Diese gehören NICHT in die Story-Dokumentation. Technische Einschränkungen werden ausschliesslich genutzt um (1) Offene Fragen zu formulieren und (2) Out-of-Scope-Punkte abzuleiten. Vor dem Schreiben von AKs: Technische Erkenntnisse bewusst filtern — sie fliessen in Fragen ein, nicht in Anforderungen.
 
@@ -294,7 +299,7 @@ Nur Preconditions auflisten, die ein Leser nicht selbst ableiten kann:
 
 Ohne Precondition gilt der Default: Die Story liefert, was ihre AKs beobachtbar machen. Lässt ein AK den USER aus Störungskategorien wählen, bringt die Story die Kategorien mit — ein zusätzliches "Das SYSTEM stellt Kategorien bereit"-AK ist nicht nötig, der konkrete Inhalt gehört in die Spec oder in eine Offene Frage. Die Regel gilt für alles, was eine fachliche Festlegung ist und nicht das Ergebnis eines Datenflusses: Rechte, Stammdaten, Codelisten, Kategorien, Rollen, Vorlagen, Status. "Produktdaten sind importiert" kommt aus einem anderen Prozess und ist eine echte Voraussetzung; "Störungskategorien sind hinterlegt" ist eine Entscheidung, die eine Story liefern muss — und sieht trotzdem gleich aus.
 
-Wenn diese Story das Recht einführt, ist seine Bereitstellung AK 1 ("Das SYSTEM stellt die Berechtigung zu X in der Rollenverwaltung zur Zuweisung bereit"). Sie ist Voraussetzung für alle weiteren AKs und kein Ergebnis einer User-Aktion, deshalb keine Postcondition. Die folgenden AKs sprechen vom "berechtigten USER". Ein zusätzliches Constraint-AK "Das SYSTEM lässt X nur für USER zu, denen die Berechtigung zugewiesen ist" folgt daraus und entfällt. Siehe Beispiel 1 im Golden Example.
+Wenn diese Story das Recht einführt, ist seine Bereitstellung AK 1 ("Das SYSTEM stellt die Berechtigung zu X zur Zuweisung bereit"). Sie ist Voraussetzung für alle weiteren AKs und kein Ergebnis einer User-Aktion, deshalb keine Postcondition. Die folgenden AKs sprechen vom "berechtigten USER". Ein zusätzliches Constraint-AK "Das SYSTEM lässt X nur für USER zu, denen die Berechtigung zugewiesen ist" folgt daraus und entfällt. Siehe Beispiel 1 im Golden Example.
 
 Woher etwas kommt, ist eine Phase-2-Frage: Nachbar-Stories (Agent 3), Backlog-Dokument (Agent 4) und Codebase geben Auskunft. Im Zweifel den User via AskUserQuestion fragen — er kennt das Backlog. Nicht aus dem Klang der Precondition raten.
 
@@ -341,6 +346,11 @@ Vergleiche mit allem, was schon gilt: Preconditions, die übrigen AKs, Postcondi
 - Ein AK aus einer Schwester-Story, das hier schon aus einem anderen AK zusammen mit einer Regel der einführenden Story folgt
 
 Trägt der Satz einen eigenen Anteil (etwa «samt Typ»), verlagere diesen in einen bestehenden Satz, bevor du streichst. Der Vergleich läuft über alle Sektionen, nicht nur AK gegen AK. Der zweistufige Duplikat-Litmus im Katalog ist der Spezialfall innerhalb der AKs.
+
+**Bezug zum Ziel:** Ein Satz kann neu sein und trotzdem nicht in diese Story gehören. Was der Story-Satz im «möchte ich» nennt, gilt als gewollt und löst keine Frage aus. Für alle anderen Sätze gilt die Prüffrage: «Trägt dieser Satz zu einer Fähigkeit aus dem "möchte ich" oder zum Ziel im "damit" bei, oder ist er Voraussetzung für einen Satz, der es tut?» Bei Nein streichst du ihn nicht still, denn jemand hat ihn gewollt. Sammle alle betroffenen Sätze der Story und frag den User in einem einzigen AskUserQuestion-Modal, welcher Fall jeweils vorliegt:
+- Der Story-Satz ist zu eng: Das Ziel wird ergänzt, der Satz bleibt.
+- Der Satz deckt einen eigenen Bedarf: Er gehört in eine eigene Story.
+- Der Satz ist überflüssig: Er wird gestrichen.
 
 **Grenze bei Preconditions:** Eine Precondition ist erst dann überflüssig, wenn jede Aktion in den AKs ohne sie ausführbar bleibt, einschliesslich des Auffindens des Objekts, auf das die Aktion wirkt. Ein Recht auf eine Aktion an einem Objekt (herunterladen, ändern, exportieren, löschen) setzt voraus, dass der Akteur das Objekt sehen oder abfragen kann. Das gilt auf jedem Zugriffsweg, auch für einen technischen User: Ohne Anzeigerecht weiss er nicht, welche Objekte es gibt, und handelt blind. Steht diese Voraussetzung nirgends sonst, bleibt die Precondition, auch wenn sie selbstverständlich klingt. Das gilt ebenso, wenn der User selbst vorschlägt, sie zu streichen: Sein Vorschlag ist eine Prüffrage. Prüfe erst die Ausführbarkeit, dann stimme zu oder widersprich mit Begründung.
 
@@ -418,7 +428,7 @@ Richtig — Punkte, die eine Fehlinterpretation verhindern:
 Ein Leser KÖNNTE bei "Datenqualität sicherstellen" annehmen, dass automatische Korrektur dazugehört — deshalb gehört es in Out of Scope. Ein Leser würde NICHT annehmen, dass der Datenimport Teil der Produktverwaltung ist — deshalb gehört es NICHT in Out of Scope.
 
 **Offene Fragen (Open Questions)**
-Hier landen NUR Fragen, die du dem User bereits via AskUserQuestion gestellt hast und die er nicht beantworten konnte — oder Fragen, die explizit an andere Stakeholder gerichtet sind. Dokumentiere niemals Fragen hier, die du dem User noch nicht gestellt hast. Beantwortete Fragen entfernen.
+Hier landen NUR Fragen, die nach der Fragenregel eine Frage wert sind und die du dem User bereits gestellt hast, ohne dass er sie beantworten konnte, oder die sich an einen Stakeholder richten, den er nicht vertreten kann. Annahmen gehören nicht hierher. Beantwortete Fragen entfernen.
 
 Einfache nummerierte Liste, sortiert nach Wichtigkeit (wichtigste zuerst). Jede Frage beginnt mit @Rolle als Adressat — **NUR die Rolle, niemals Personennamen**.
 
@@ -451,9 +461,7 @@ Richtig (Information verteilen, keine eigene Sektion):
   Out of Scope: Invalidierung aktiver User-Sessions bei Rollen-Änderungen
   → Hierarchie-Regel steht bereits als AK → nicht doppelt dokumentieren
 
-**Mögliche Lösungsansätze** (optional, nur wenn in Jira/Diskussion bereits erwähnt)
-1. [Lösungsidee aus Ticket/Kommentaren - NICHT deine Empfehlung, nur Dokumentation]
-2. [Alternative aus Diskussion - als Kontext für Requirements-Validierung]
+Lösungsideen, die im Ticket oder in der Diskussion schon erwähnt sind, werden keine Story-Sektion. Nenne sie in deiner Antwort an den User, ohne eine zu empfehlen.
 
 ### Requirements Quality Checklist
 Prüfe jede Story gegen INVEST (`references/INVEST-Prinzip-Zusammenfassung.md`).
@@ -498,30 +506,41 @@ Richtig (Qualitätsmerkmal):
 ### Perspektivenbasiertes Lesen
 
 > **MANDATORY:** Verwende das **Subagent-Tool** deines Harness (heisst `Agent`, in älteren Versionen `Task`) mit `subagent_type="general-purpose"` und `model="sonnet"`.
-> Spawne alle 7 in **einem einzigen Message-Block** (parallel).
+> Spawne alle 6 in **einem einzigen Message-Block** (parallel).
 > Übergib jedem Agent die fertige Requirements-Dokumentation aus Phase 3 als Kontext.
-> Die Agenten 1–6 liefern maximal 5 Findings, priorisiert nach Impact. Der Regel-Prüfer (Agent 7) hat keine Obergrenze.
+> Die Agenten 1–5 liefern maximal 5 Findings, priorisiert nach Impact. Der Regel-Prüfer (Agent 6) hat keine Obergrenze.
 >
-> **Hausregeln mitgeben:** Hänge an jeden der Prompts 1–6 den Satz an: "Lies zuerst
+> **Hausregeln mitgeben:** Hänge an jeden der Prompts 1–5 den Satz an: "Lies zuerst
 > `references/validation-house-rules.md` und halte dich an die dortigen Regeln — melde
 > nichts, was dort als Nicht-Finding aufgeführt ist, und markiere jedes Finding mit 🔴, 🟡
 > oder 🟢." Ohne diese Regeln melden die Agenten die Konventionen des Skills als Mangel
 > (vorgeschriebene AK-Form als untestbar, bewusst weggelassene UI-Details als Lücke,
 > Architekturfragen als Anforderungslücke) und wiederholen bereits erfasste Offene Fragen.
+>
+> **Codezugriff für den Architekten:** Gibt es eine Codebase, hänge an Prompt 1 zusätzlich den
+> Absatz an: "Prüfe die Story auch gegen den Code unter [Pfad], nur lesend. Wo widerspricht der
+> Code einem Satz oder einer Offenen Frage der Story? Was setzt die Story voraus, das der Code
+> nicht hergibt? Welches bestehende Verhalten würde die Story stillschweigend ändern oder
+> übernehmen, ohne dass es jemand entschieden hat? Prüfe vor jedem Finding, ob die Codestelle
+> für das Objekt und die Rolle dieser Story tatsächlich gilt, und behaupte nicht mehr, als sie
+> belegt. Nenne Datei und Zeile als Beleg, formuliere die Frage aber fachlich, sodass ein
+> Product Owner sie ohne Codekenntnis beantworten kann. Findings ohne Codebezug bleiben
+> gleich wichtig." Gib ihm dazu mit, was laut Phase 2 aus früheren Stories stammt und im Code
+> noch fehlt, sonst meldet er es als Lücke. Prüfe die Codestelle selbst, bevor du ein solches
+> Finding übernimmst. Datei und Zeile stehen nie in der Story. Die Agenten 2–6 lesen den Code nicht.
 
 | Agent | Perspektive | Prompt |
 |-------|-------------|--------|
-| 1 | Kunde/Nutzer | "Prüfe diese Requirements aus Kundensicht. Welche WAS-Fragen kann ein User/PO nicht beantworten? Liefere max. 5 Findings als: Requirement sagt '[Zitat]', aber unklar: [konkrete Frage]. Keine Lösungsvorschläge." |
-| 2 | Softwarearchitekt / Software Engineer | "Prüfe diese Requirements aus Architekten- bzw. Engineer-Sicht. Zwei Dimensionen, beide gleichgewichtig: (A) **Vollständigkeit** — Habe ich genug Info für einen Architekturentwurf? Achte auf fehlende Einschränkungen, Konflikte zwischen Requirements, fehlende NFRs, ungeklärte Abhängigkeiten. (B) **Lösungsoffenheit** — Kann ich auf Basis dieser Anforderung eine pragmatische, effiziente, für das System konsistente und nachhaltige Lösung implementieren, ohne durch unnötige Vorgaben eingeengt zu werden? Übersteuerung kostet Optionalität; jede vorzeitige Vorgabe schliesst eine bessere Lösung aus. Achte auf vorzeitige Lösungsvorgaben in AKs, Postconditions und NFRs: Datenquellen/Feldpfade, Dateinamen, Framework-/Library-Namen, Architektur-Entscheide ('im Main-Prozess', 'via IPC', 'keine DB-Migration'), Format-Mechanik (Locale-Identifier, Display-Strings, Rundungsdetails), UI-Vergleichsreferenzen, Berechnungsformeln. Liefere max. 5 Findings — markiere pro Finding ob es (A) Lücke oder (B) Übersteuerung ist. Kein Architektur-Design, keine Lösungsvorschläge." |
-| 3 | Tester | "Prüfe diese Requirements aus Testersicht. Können Testfälle abgeleitet werden? Liefere max. 5 Findings: Welche Requirements sind zu vage zum Testen? Was fehlt für Testbarkeit? Kein Test-Code." |
-| 4 | Business Analyst | "Prüfe diese Requirements aus BA-Sicht. Dein Fokus: Ist das tatsächliche Problem und der Bedarf des Stakeholders klar genug formuliert, damit ein Entwicklungsteam es versteht? Prüfe anhand dieser Leitfragen: (1) Welches Problem versuchen wir zu lösen — ist es benannt oder nur implizit? (2) Wie bringt diese Story der Organisation einen Wert? (3) Wer sind die Endnutzer und was ist ihr konkreter Nutzen? (4) Woran erkennen wir, dass wir fertig sind? Liefere max. 5 Findings. Achte besonders auf fehlende Problemkontexte und unklare Wertversprechen, auch dort, wo eine Lösungsvorgabe das Problem verdeckt. Lösungstext Satz für Satz prüfen der Architekt und der Regel-Prüfer. Keine Lösungsvorschläge." |
-| 5 | Fachexperte (Domain Expert) | "Du bist Fachexperte in der Domäne dieser Story. Leite aus dem Kontext ab, welche Fachdomäne betroffen ist (z.B. Pharma, Logistik, Finanzwesen, Gesundheitswesen). Prüfe aus dieser Fachperspektive: (1) Werden Fachbegriffe korrekt und konsistent verwendet? (2) Fehlen domänenspezifische Geschäftsregeln, die ein Fachexperte als selbstverständlich voraussetzen würde, die aber für ein Entwicklungsteam nicht offensichtlich sind? (3) Gibt es fachliche Annahmen, die in dieser Domäne falsch oder unvollständig sind? (4) Fehlen regulatorische oder branchenspezifische Anforderungen? Liefere max. 5 Findings. Keine Lösungsvorschläge." |
-| 6 | UX Designer / UX Architekt | "Prüfe diese Requirements aus UX-Sicht. Zwei Dimensionen, beide gleichgewichtig: (A) **Vollständigkeit** — Habe ich genug prozessuale Information, um ein grobes UX-Konzept zu skizzieren? Achte auf fehlende oder unklare Auslöser/Trigger, Aktionen und Konsequenzen. (B) **Lösungsoffenheit** — Lässt die Anforderung die UX-Gestaltung offen, oder ist sie bereits in Richtung einer konkreten UI-Lösung gekippt? Achte auf vorzeitige UI-Vorgaben: konkrete Komponenten-Namen ('Dropdown', 'Modal', 'Sidebar', 'Stepper'), Layouts ('links die Liste, rechts das Detail'), Reihenfolgen-Vorgaben in der Darstellung, konkrete Wordings/Microcopy in Anführungszeichen, Vergleichsreferenzen zu bestehenden Screens, Mechanik wie 'mit einem Klick', 'als Tooltip', 'beim Hover', Ortsvorgaben ('auf der Detailseite', 'in der Übersicht anzeigen'), Einstiegs- und Flow-Vorgaben ('nach dem Login', 'als Startseite', 'landet auf', 'wird weitergeleitet'). Solche Vorgaben schneiden UX-Optionen ab, bevor das Konzept überhaupt diskutiert ist. Liefere max. 5 Findings — markiere pro Finding ob es (A) Lücke oder (B) Übersteuerung ist. Kein UX-Konzept entwerfen, keine Wireframes, keine Lösungsvorschläge." |
-| 7 | Regel-Prüfer | "Lies zuerst `references/anti-patterns.md`. Prüfe jeden Satz der Story gegen die Checkliste dort: Preconditions, AKs, Postconditions, Out of Scope, bei Epics die Erfolgskriterien. Wende dabei vor allem die drei Prüfungen an: (1) Notwendigkeit: Geht etwas verloren, wenn der Satz fehlt? Vergleiche über alle Sektionen hinweg, nicht nur AK gegen AK. Eine schwächere Fähigkeit neben einer stärkeren (einsehen neben ändern) gilt als überflüssig. Eine Precondition meldest du nur dann als überflüssig, wenn jede Aktion der AKs ohne sie ausführbar bleibt, einschliesslich des Auffindens des Objekts. (2) Eine Regel, ein Satz: Ist der Satz nur verständlich, wenn man einen anderen daneben liest? (3) Austauschbarkeit: Erfüllen mindestens zwei plausible Lösungen den Satz, ohne dass der Wortlaut eine nahelegt? Melde jeden Verstoss, ohne Obergrenze, als: '[Zitat]' verletzt [Regel], weil [ein Satz Begründung] → Korrektur: [neuer Wortlaut oder streichen]. Gilt eine Vorgabe als vertraglich oder fachlich bedingt, ist das kein Grund, einen Lösungsweg im Anforderungstext zu billigen: Er gehört dann in Out of Scope. Melde nichts, was die Checkliste unter Kein Verstoss aufführt. Keine fachlichen Lücken, die decken die anderen Perspektiven ab." |
+| 1 | Softwarearchitekt / Software Engineer | "Prüfe diese Requirements aus Architekten- bzw. Engineer-Sicht. Zwei Dimensionen, beide gleichgewichtig: (A) **Vollständigkeit** — Habe ich genug Info für einen Architekturentwurf? Achte auf fehlende Einschränkungen, Konflikte zwischen Requirements, fehlende NFRs, ungeklärte Abhängigkeiten. (B) **Lösungsoffenheit** — Kann ich auf Basis dieser Anforderung eine pragmatische, effiziente, für das System konsistente und nachhaltige Lösung implementieren, ohne durch unnötige Vorgaben eingeengt zu werden? Übersteuerung kostet Optionalität; jede vorzeitige Vorgabe schliesst eine bessere Lösung aus. Achte auf vorzeitige Lösungsvorgaben in AKs, Postconditions und NFRs: Datenquellen/Feldpfade, Dateinamen, Framework-/Library-Namen, Architektur-Entscheide ('im Main-Prozess', 'via IPC', 'keine DB-Migration'), Format-Mechanik (Locale-Identifier, Display-Strings, Rundungsdetails), UI-Vergleichsreferenzen, Berechnungsformeln. Liefere max. 5 Findings — markiere pro Finding ob es (A) Lücke oder (B) Übersteuerung ist. Kein Architektur-Design, keine Lösungsvorschläge." |
+| 2 | Tester | "Prüfe diese Requirements aus Testersicht. Können Testfälle abgeleitet werden? Liefere max. 5 Findings: Welche Requirements sind zu vage zum Testen? Was fehlt für Testbarkeit? Kein Test-Code." |
+| 3 | Business Analyst | "Prüfe diese Requirements aus BA-Sicht. Dein Fokus: Ist das tatsächliche Problem und der Bedarf des Stakeholders klar genug formuliert, damit ein Entwicklungsteam es versteht? Prüfe anhand dieser Leitfragen: (1) Welches Problem versuchen wir zu lösen — ist es benannt oder nur implizit? (2) Wie bringt diese Story der Organisation einen Wert? (3) Wer sind die Endnutzer und was ist ihr konkreter Nutzen? (4) Woran erkennen wir, dass wir fertig sind? Liefere max. 5 Findings. Achte besonders auf fehlende Problemkontexte und unklare Wertversprechen, auch dort, wo eine Lösungsvorgabe das Problem verdeckt. Lösungstext Satz für Satz prüfen der Architekt und der Regel-Prüfer. Keine Lösungsvorschläge." |
+| 4 | Fachexperte (Domain Expert) | "Du bist Fachexperte in der Domäne dieser Story. Leite aus dem Kontext ab, welche Fachdomäne betroffen ist (z.B. Pharma, Logistik, Finanzwesen, Gesundheitswesen). Prüfe aus dieser Fachperspektive: (1) Werden Fachbegriffe korrekt und konsistent verwendet? (2) Fehlen domänenspezifische Geschäftsregeln, die ein Fachexperte als selbstverständlich voraussetzen würde, die aber für ein Entwicklungsteam nicht offensichtlich sind? (3) Gibt es fachliche Annahmen, die in dieser Domäne falsch oder unvollständig sind? (4) Fehlen regulatorische oder branchenspezifische Anforderungen? Liefere max. 5 Findings. Keine Lösungsvorschläge." |
+| 5 | UX Designer / UX Architekt | "Prüfe diese Requirements aus UX-Sicht. Zwei Dimensionen, beide gleichgewichtig: (A) **Vollständigkeit** — Habe ich genug prozessuale Information, um ein grobes UX-Konzept zu skizzieren? Achte auf fehlende oder unklare Auslöser/Trigger, Aktionen und Konsequenzen. (B) **Lösungsoffenheit** — Lässt die Anforderung die UX-Gestaltung offen, oder ist sie bereits in Richtung einer konkreten UI-Lösung gekippt? Achte auf vorzeitige UI-Vorgaben: konkrete Komponenten-Namen ('Dropdown', 'Modal', 'Sidebar', 'Stepper'), Layouts ('links die Liste, rechts das Detail'), Reihenfolgen-Vorgaben in der Darstellung, konkrete Wordings/Microcopy in Anführungszeichen, Vergleichsreferenzen zu bestehenden Screens, Mechanik wie 'mit einem Klick', 'als Tooltip', 'beim Hover', Ortsvorgaben ('auf der Detailseite', 'in der Übersicht anzeigen'), Einstiegs- und Flow-Vorgaben ('nach dem Login', 'als Startseite', 'landet auf', 'wird weitergeleitet'). Solche Vorgaben schneiden UX-Optionen ab, bevor das Konzept überhaupt diskutiert ist. Liefere max. 5 Findings — markiere pro Finding ob es (A) Lücke oder (B) Übersteuerung ist. Kein UX-Konzept entwerfen, keine Wireframes, keine Lösungsvorschläge." |
+| 6 | Regel-Prüfer | "Lies zuerst `references/anti-patterns.md`. Prüfe jeden Satz der Story gegen die Checkliste dort: Preconditions, AKs, Postconditions, Out of Scope, bei Epics die Erfolgskriterien. Wende dabei vor allem die drei Prüfungen an: (1) Notwendigkeit: Geht etwas verloren, wenn der Satz fehlt? Vergleiche über alle Sektionen hinweg, nicht nur AK gegen AK. Eine schwächere Fähigkeit neben einer stärkeren (einsehen neben ändern) gilt als überflüssig. Eine Precondition meldest du nur dann als überflüssig, wenn jede Aktion der AKs ohne sie ausführbar bleibt, einschliesslich des Auffindens des Objekts. (2) Eine Regel, ein Satz: Ist der Satz nur verständlich, wenn man einen anderen daneben liest? (3) Austauschbarkeit: Erfüllen mindestens zwei plausible Lösungen den Satz, ohne dass der Wortlaut eine nahelegt? Melde jeden Verstoss, ohne Obergrenze, als: '[Zitat]' verletzt [Regel], weil [ein Satz Begründung] → Korrektur: [neuer Wortlaut oder streichen]. Ausnahme: Sätze ohne Bezug zum Ziel der Story sammelst du in einem Finding, das mit einer Frage endet statt mit einer Korrektur. Gilt eine Vorgabe als vertraglich oder fachlich bedingt, ist das kein Grund, einen Lösungsweg im Anforderungstext zu billigen: Er gehört dann in Out of Scope. Melde nichts, was die Checkliste unter Kein Verstoss aufführt. Keine fachlichen Lücken, die decken die anderen Perspektiven ab." |
 
-**Warum ein eigener Regel-Prüfer:** Die sechs Perspektiven suchen fachliche Lücken. Ob die Story die Regeln dieses Skills einhält, prüft keine von ihnen, und bei fünf Findings nach Impact fallen Redundanz und Lösungstext als Erstes weg. Genau diese Fehler korrigieren User am häufigsten von Hand. Der Regel-Prüfer arbeitet deshalb ohne Obergrenze eine feste Checkliste ab.
+**Warum ein eigener Regel-Prüfer:** Die fünf Perspektiven suchen fachliche Lücken. Ob die Story die Regeln dieses Skills einhält, prüft keine von ihnen, und bei fünf Findings nach Impact fallen Redundanz und Lösungstext als Erstes weg. Genau diese Fehler korrigieren User am häufigsten von Hand. Der Regel-Prüfer arbeitet deshalb ohne Obergrenze eine feste Checkliste ab.
 
-**Findings des Regel-Prüfers verarbeiten:** Sie sind Korrekturen, keine Fragen an Stakeholder. Prüfe jede selbst, bevor du sie übernimmst, denn auch der Prüfer kann einen Satz falsch lesen. Übernimm die berechtigten direkt in die Story und weise sie im Output aus (alt → neu). Ändert eine Korrektur den Inhalt, weil der Satz etwas Eigenes trägt, das verloren ginge, frage via AskUserQuestion.
+**Findings des Regel-Prüfers verarbeiten:** Sie sind Korrekturen, keine Fragen an Stakeholder. Prüfe jede selbst, bevor du sie übernimmst, denn auch der Prüfer kann einen Satz falsch lesen. Übernimm die berechtigten direkt in die Story und weise sie im Output aus (alt → neu). Ändert eine Korrektur den Inhalt, weil der Satz etwas Eigenes trägt, das verloren ginge, frage via AskUserQuestion. Das Finding zu Sätzen ohne Bezug zum Ziel klärst du immer mit dem User (siehe «Bezug zum Ziel»).
 
 **Output-Format pro Perspektive:**
 
@@ -542,7 +561,7 @@ Jedes Finding trägt eine Markierung: 🔴 blockierend, 🟡 klärungsbedürftig
 >
 > **Notwendigkeits-Filter vor der Aggregation:** Findings der Art "Verhalten X ist hier nicht explizit" oder "Endzustand nicht prüfbar" nicht reflexartig mit einem neuen AK oder einer neuen Postcondition beantworten. Folgt X schon aus einem AK, einer Precondition, dem Glossar oder der Story, die X einführt, ist das Finding damit beantwortet: Es gibt nichts zu ergänzen. Jeder Satz, den du wegen eines Findings ergänzt, muss die Notwendigkeits-Prüfung bestehen.
 >
-> Ergebnisse aggregieren und dem User vorlegen: 🔴 UND 🟡 Findings werden BEIDE via AskUserQuestion-Modal gefragt (gebündelt, max 4 pro Modal, erst 🔴 dann 🟡). Nicht nur die roten — gelbe sind wichtig genug zum Fragen, sonst landen sie in den offenen Fragen und müssten später wieder rausgelöscht werden wenn der User sie doch beantwortet. 🟢 Findings können direkt dokumentiert werden. Nur Fragen, die der User nicht beantworten kann, bleiben als Offene Fragen.
+> **Findings nach der Fragenregel sortieren:** Fasse Findings zusammen, die dieselbe Festlegung betreffen, und ordne jedes Thema ein. Ein berechtigtes 🔴 wird gefragt. Ein 🟡 wird gefragt, wenn der Wortlaut keine vertretbare Antwort gibt, sonst wird es zur Annahme. 🟢 und Findings, die keinen Satz ändern, lässt du weg. Fasst du Findings zusammen, prüf danach jedes 🔴 einzeln: Jede Teilfrage daraus steht in der Frage oder ist mit Grund widerlegt. Lässt du ein 🟡 weg, behaupte nicht, es sei verarbeitet. Widerlegst du ein 🔴 aus Kontext, Hausregeln oder Story, nenn es mit Grund in deiner Antwort, damit es nicht still verschwindet. Die Fragen stellst du via AskUserQuestion (max 4 pro Modal, erst 🔴 dann 🟡). Was der User nicht beantworten kann, wird zur Offenen Frage.
 
 ### Impact-Analyse bei Änderungen
 Wenn im Gespräch Anforderungen geändert, ergänzt oder gestrichen wurden:
@@ -588,15 +607,15 @@ Organized by:
 - **Non-Functional Requirements**
 
 ## 3. Requirements-Analyse: Konflikte
-Konflikte zwischen Requirements (intern/extern), die nach den Rückfragen bestehen bleiben. Erkannte Lücken hast du bereits via AskUserQuestion gestellt; was offen bleibt, steht unter 4.
+Konflikte zwischen Requirements (intern/extern), die nach den Rückfragen bestehen bleiben. Was offen bleibt, steht unter 4.
 
 ## Perspektivenbasiertes Lesen
-🔴 und 🟡 Findings → AskUserQuestion-Modal zur sofortigen Klärung (erst 🔴, dann 🟡, max 4 pro Modal)
+🔴 und 🟡 Findings → nach der Fragenregel gefragt, als Annahme ausgewiesen oder weggelassen; ein widerlegtes 🔴 mit Grund
 Korrekturen des Regel-Prüfers → übernommen (alt → neu) oder verworfen, jeweils mit Grund in einem Satz
-Verbleibende Findings → Offene Fragen (nummerierte Liste mit @Rolle)
 
-## 4. Verbleibende Offene Fragen
-Nur Fragen, die der User im Gespräch nicht beantworten konnte. An andere Stakeholder gerichtet, mit Prio und Verantwortlichem.
+## 4. Verbleibende Offene Fragen und Annahmen
+**Offene Fragen:** nur, was der User im Gespräch nicht beantworten konnte. Nummerierte Liste mit @Rolle, wichtigste zuerst.
+**Annahmen:** ein Satz pro Annahme, so formuliert, dass der User sie bestätigen oder korrigieren kann. Keine Annahme getroffen → weglassen.
 
 ## 5. Impact-Analyse (nur bei Änderungen)
 Geänderte Anforderungen → betroffene verlinkte/verwandte Anforderungen → AskUserQuestion

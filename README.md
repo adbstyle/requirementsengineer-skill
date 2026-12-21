@@ -60,8 +60,8 @@ Als persönlicher Skill heisst der Befehl `/requirementsengineer`.
 - Epic oder Story, Business oder Enabler, Story-Schnitt nach SPIDR
 - Verbindliche Struktur nach Golden Example: Story-Satz, Preconditions, Acceptance Criteria, Postconditions, Out of Scope, Offene Fragen
 - Drei Prüfungen für jeden Satz: Notwendigkeit, Eine Regel ein Satz, Austauschbarkeit
-- Perspektivenbasiertes Lesen mit sechs Perspektiven (Kunde, Architekt, Tester, Business Analyst, Fachexperte, UX) plus Regel-Prüfer
-- Rückfragen interaktiv, sobald sie entstehen
+- Perspektivenbasiertes Lesen mit fünf Perspektiven (Architekt, Tester, Business Analyst, Fachexperte, UX) plus Regel-Prüfer; der Architekt prüft die Story auch gegen den Code, falls eine Codebase vorhanden ist
+- Rückfragen interaktiv und gebündelt, nur wenn die Antwort die Story ändert; der Rest wird als Annahme ausgewiesen
 - Rückschreiben in den Tracker mit minimalem Diff: Im Änderungsprotokoll erscheinen nur die geänderten Zeilen
 - Unabhängig vom Tracker: Jira, GitHub Issues, Linear, Azure DevOps und andere, über MCP, CLI oder API
 - Natürliche Sprache statt GIVEN-WHEN-THEN, NFRs als nummerierte Sätze
@@ -100,7 +100,7 @@ Der Skill startet Subagenten über das Subagent-Tool des Harness (`Agent`, in ä
 
 **`general-purpose`**
 - Phase 2: Kontext aus Issue, Parent, verlinkten Issues und Dokumenten sammeln
-- Phase 4: perspektivenbasiertes Lesen mit sechs Perspektiven und Regel-Prüfer
+- Phase 4: perspektivenbasiertes Lesen mit fünf Perspektiven und Regel-Prüfer
 
 **`requirementsengineer:code-explorer`**
 - Phase 2: IST-Analyse der Codebase
